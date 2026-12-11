@@ -22,7 +22,7 @@
                     <div class="bar-row">
                         <span class="label">@item.Datum.ToString("d. MMMM", _cz)</span>
                         <span class="bar-track">
-                            <span class="bar-fill" style="@($"width: {pct.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}%; background: linear-gradient(90deg, oklch(0.62 0.17 {hue}), oklch(0.70 0.20 {hue + 15}));")"></span>
+                            <span class="bar-fill" style="@($"width: {pct.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}%; background: linear-gradient(90deg, oklch(0.65 0.17 {hue}), oklch(0.73 0.17 {hue + 15}));")"></span>
                         </span>
                         <span class="val">@item.PocetHracu</span>
                     </div>
@@ -37,8 +37,8 @@
 
     private static int HueForMonth(int month)
     {
-        // ramp: zelená → tyrkysová → modrá
-        int[] ramp = { 145, 145, 160, 175, 195, 220, 250, 240, 225, 205, 180, 160 };
+        // ramp: oranžová → žlutá
+        int[] ramp = { 45, 45, 50, 55, 60, 65, 70, 65, 60, 55, 50, 45 };
         return ramp[Math.Clamp(month - 1, 0, 11)];
     }
 }

@@ -27,7 +27,7 @@
                     <div class="bar-row wide-label">
                         <span class="label">@item.PrijmeniJmeno</span>
                         <span class="bar-track">
-                            <span class="bar-fill" style="@($"width: {pct.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}%; background: linear-gradient(90deg, oklch(0.58 0.20 {hue}), oklch(0.68 0.22 {hue + 20}));")"></span>
+                            <span class="bar-fill" style="@($"width: {pct.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}%; background: linear-gradient(90deg, oklch(0.65 0.17 {hue}), oklch(0.73 0.17 {hue + 20}));")"></span>
                         </span>
                         <span class="val">@item.PocetTerminu</span>
                     </div>
@@ -40,9 +40,9 @@
 @code {
     private static int HueForRank(int rank, int total)
     {
-        // ramp od 145 (zelená) přes tyrkysovou (200) k modré (255)
-        if (total <= 1) return 145;
+        // ramp od 45 (oranžová) k 65 (žlutá)
+        if (total <= 1) return 45;
         var pct = (rank - 1) / (double)(total - 1);
-        return (int)(145 + pct * 110);
+        return (int)(45 + pct * 20);
     }
 }
