@@ -41,8 +41,8 @@
     private static int HueForRank(int rank, int total)
     {
         // ramp od 145 (zelená) přes tyrkysovou (200) k modré (255)
-        if (total <= 1) return 145;
-        var pct = (rank - 1) / (double)(total - 1);
-        return (int)(145 + pct * 110);
+        if (total <= 1) return 140;
+        var pct = (rank - 1) / (double)(total - 2);
+        return (int)(145 + pct * 120);
     }
 }
